@@ -38,7 +38,6 @@ src
 Installation & Setup
 Clone the Repository
 git clone <repository-url>
-Navigate to the Project
 cd fintech-bank-api
 Configure Database
 
