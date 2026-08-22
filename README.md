@@ -1,115 +1,72 @@
-FinTech Bank API
-Overview
+# 🏦 FinTech Bank API
 
-FinTech Bank API is a RESTful banking application built using Spring Boot. It provides core banking functionalities such as account management, deposits, withdrawals, money transfers, and transaction tracking. The API can be tested using Postman.
+![Java](https://img.shields.io/badge/Java-17%2B-ED8B00?style=for-the-badge&logo=java&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=spring-boot&logoColor=white)
+![Hibernate](https://img.shields.io/badge/Hibernate-59666C?style=for-the-badge&logo=Hibernate&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-005C84?style=for-the-badge&logo=mysql&logoColor=white)
 
-Features
-Create Bank Accounts
-View Account Details
-Deposit Money
-Withdraw Money
-Transfer Funds Between Accounts
-Check Account Balance
-View Transaction History
-RESTful API Architecture
-Exception Handling
-Input Validation
-Tech Stack
+## 📖 Overview
+**FinTech Bank API** is a robust, secure, and fully functional RESTful banking backend application built with **Spring Boot**. It is designed to handle core banking operations efficiently, providing seamless endpoints for account management, deposits, withdrawals, and inter-account money transfers. 
+
+## ✨ Key Features
+* 🆕 **Create Bank Accounts:** Register and initialize new user bank accounts.
+* 👤 **View Account Details:** Fetch comprehensive information about specific accounts.
+* 💵 **Deposit Money:** Securely add funds to an existing account.
+* 🏧 **Withdraw Money:** Process withdrawals with strict insufficient-balance validations.
+* 🔄 **Transfer Funds:** Seamlessly move money between different bank accounts.
+* 💰 **Check Balance:** Instantly retrieve current account balances.
+* 📜 **Transaction History:** Keep a detailed, immutable log of all account activities.
+* 🛡️ **Global Exception Handling:** Clean, informative error messages for bad requests or missing data.
+* ✅ **Input Validation:** Ensures data integrity for all incoming API requests.
+
+## 🛠️ Tech Stack
+* **Core Language:** Java 17+ ☕
+* **Framework:** Spring Boot 🍃
+* **Data Access & ORM:** Spring Data JPA, Hibernate 🗄️
+* **Database:** MySQL (Production) / H2 Database (Testing) 🐬
+* **Build Tool:** Maven 🏗️
+* **API Testing:** Postman 🚀
+
+## 📂 Project Structure
+```text
+📦 Fin-Tech_Bank
+ ┣ 📂 src/main/java/com/fintech/bank
+ ┃ ┣ 📂 controller    # REST API Endpoints
+ ┃ ┣ 📂 dto           # Data Transfer Objects for API requests/responses
+ ┃ ┣ 📂 entity        # JPA Database Entities
+ ┃ ┣ 📂 exception     # Custom Exception Handling
+ ┃ ┣ 📂 repository    # Spring Data JPA Interfaces
+ ┃ ┗ 📂 service       # Core Business Logic
+ ┣ 📂 src/main/resources
+ ┃ ┣ 📜 application.properties  # Database and App Configuration
+ ┗ 📜 pom.xml         # Maven Dependencies
+🚀 Getting Started
+Prerequisites
+Make sure you have the following installed on your machine:
+
 Java 17+
-Spring Boot
-Spring Data JPA
-Hibernate
-MySQL / H2 Database
+
 Maven
-Postman
-Project Structure
-src
-├── main
-│   ├── java
-│   │   ├── controller
-│   │   ├── service
-│   │   ├── repository
-│   │   ├── entity
-│   │   ├── dto
-│   │   └── exception
-│   └── resources
-│       └── application.properties
-└── test
+
+MySQL (If not using the in-memory H2 database)
+
 Installation & Setup
-Clone the Repository
-git clone <repository-url>
-cd fintech-bank-api
-Configure Database
+Clone the repository:
 
-Update application.properties:
+Bash
+git clone [https://github.com/Shashankesi/Fin-Tech_Bank.git](https://github.com/Shashankesi/Fin-Tech_Bank.git)
+Navigate to the project directory:
 
-spring.datasource.url=jdbc:mysql://localhost:3306/fintech_bank
-spring.datasource.username=root
-spring.datasource.password=password
+Bash
+cd Fin-Tech_Bank
+Configure the database:
+Update your application.properties file in src/main/resources/ with your MySQL credentials (if applicable).
 
-spring.jpa.hibernate.ddl-auto=update
-Run the Application
+Build and Run the application:
+
+Bash
 mvn spring-boot:run
+Test the API:
+Open Postman and hit the endpoints at http://localhost:8080/api/...
 
-The application will start on:
-
-http://localhost:8080
-API Endpoints
-Create Account
-POST /api/accounts
-
-Request Body:
-
-{
-  "accountHolderName": "John Doe",
-  "initialBalance": 1000
-}
-Get Account Details
-GET /api/accounts/{id}
-Deposit Money
-POST /api/accounts/{id}/deposit
-{
-  "amount": 500
-}
-Withdraw Money
-POST /api/accounts/{id}/withdraw
-{
-  "amount": 200
-}
-Transfer Money
-POST /api/accounts/transfer
-{
-  "fromAccountId": 1,
-  "toAccountId": 2,
-  "amount": 300
-}
-Get Transaction History
-GET /api/accounts/{id}/transactions
-Testing with Postman
-Start the Spring Boot application.
-Open Postman.
-Import the API collection (if available).
-Send requests to the endpoints.
-Verify responses and status codes.
-Error Handling
-
-The API returns meaningful error messages for:
-
-Account Not Found
-Insufficient Balance
-Invalid Transaction Amount
-Invalid Request Data
-Future Improvements
-JWT Authentication
-Role-Based Authorization
-Account Statements (PDF)
-Interest Calculation
-Loan Management
-Docker Deployment
-Author
-
-Shashank Kumar
-
-License
-
-This project is for educational and learning purposes.
+Developed with ❤️ by Shashank Kumar
